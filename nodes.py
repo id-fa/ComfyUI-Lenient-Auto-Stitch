@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Lenient Stitch: 動画 / 画像列からの背景再構成（panorama_recon.py の移植）の ComfyUI ノード。"""
+"""Lenient Auto Stitch: 動画 / 画像列からの背景再構成（panorama_recon.py の移植）の ComfyUI ノード。"""
 
 from __future__ import annotations
 
@@ -29,13 +29,13 @@ def _to_u8(frame: torch.Tensor) -> np.ndarray:
     return np.ascontiguousarray(f.to(torch.uint8).cpu().numpy())
 
 
-class LenientStitch(io.ComfyNode):
+class LenientAutoStitch(io.ComfyNode):
     @classmethod
     def define_schema(cls) -> io.Schema:
         return io.Schema(
-            node_id="LenientStitch",
-            display_name="Lenient Stitch",
-            category="Lenient Stitch",
+            node_id="LenientAutoStitch",
+            display_name="Lenient Auto Stitch",
+            category="Lenient Auto Stitch",
             description="Reconstructs a single background image from a scrolling / panning video or image sequence. "
                         "All frames are aligned globally (sub-pixel, no accumulated drift) and merged with a temporal median, "
                         "which removes moving text, sparkles and static overlays. Connect either images or video.",
@@ -137,10 +137,10 @@ class LenientStitch(io.ComfyNode):
         return io.NodeOutput(torch.from_numpy(out.astype(np.float32) / 255.0)[None])
 
 
-class LenientStitchExtension(ComfyExtension):
+class LenientAutoStitchExtension(ComfyExtension):
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [LenientStitch, *loader_nodes.NODES]
+        return [LenientAutoStitch, *loader_nodes.NODES]
 
 
-async def comfy_entrypoint() -> LenientStitchExtension:
-    return LenientStitchExtension()
+async def comfy_entrypoint() -> LenientAutoStitchExtension:
+    return LenientAutoStitchExtension()

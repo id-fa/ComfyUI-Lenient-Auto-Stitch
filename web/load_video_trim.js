@@ -16,7 +16,7 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
-const NODE_CLASS = "LenientStitch_LoadVideo";
+const NODE_CLASS = "LenientAutoStitch_LoadVideo";
 const MIN_TRIM_SECONDS = 0.1;
 // Duplicated from video_trim.py (MIN_SCALE_SIDE / MAX_SCALE_SIDE), which is authoritative.
 const MIN_SCALE_SIDE = 64;
@@ -694,7 +694,7 @@ function openTrimEditor(node) {
 }
 
 app.registerExtension({
-    name: "LenientStitch.LoadVideoTrim",
+    name: "LenientAutoStitch.LoadVideoTrim",
     nodeCreated(node) {
         if (node.comfyClass !== NODE_CLASS) return;
         const button = node.addWidget("button", TEXT.button, null, () => openTrimEditor(node));
@@ -724,7 +724,7 @@ app.registerExtension({
         }
         // A node that is deleted takes its open editor with it.
         const original = node.onRemoved;
-        node.onRemoved = function lenientStitchTrimRemoved() {
+        node.onRemoved = function lenientAutoStitchTrimRemoved() {
             if (openEditor?.node === this) openEditor.close();
             return original?.apply(this, arguments);
         };

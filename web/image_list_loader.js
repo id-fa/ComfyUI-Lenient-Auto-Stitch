@@ -8,11 +8,11 @@
 import { app } from "../../scripts/app.js"
 import { api } from "../../scripts/api.js"
 
-const NODE_CLASS = "LenientStitch_ImageListLoader"
-const UPLOAD_SUBFOLDER = "lenient_stitch"
+const NODE_CLASS = "LenientAutoStitch_ImageListLoader"
+const UPLOAD_SUBFOLDER = "lenient_auto_stitch"
 const PANEL_MIN_HEIGHT = 190
 const MIN_NODE_SIZE = [340, 330]
-const REORDER_TYPE = "application/x-lenient-stitch-image"
+const REORDER_TYPE = "application/x-lenient-auto-stitch-image"
 
 const STYLE = `
 .lsil-root { display:flex; flex-direction:column; gap:6px; width:100%; height:100%; box-sizing:border-box; padding:8px;
@@ -342,7 +342,7 @@ class ImageListPanel {
             added++
           }
         } catch (err) {
-          console.error("[Lenient Stitch] image upload failed", images[i]?.name, err)
+          console.error("[Lenient Auto Stitch] image upload failed", images[i]?.name, err)
           failed.push(`${images[i]?.name}: ${err?.message || err}`)
         }
       }
@@ -364,11 +364,11 @@ class ImageListPanel {
 }
 
 app.registerExtension({
-  name: "LenientStitch.ImageListLoader",
+  name: "LenientAutoStitch.ImageListLoader",
   nodeCreated(node) {
     if (node.comfyClass !== NODE_CLASS) return
     const panel = new ImageListPanel(node)
-    node.lenientStitchImageList = panel
+    node.lenientAutoStitchImageList = panel
 
     // The STRING widget carries the value; the panel is its only editor.
     const data = panel.widget
@@ -384,7 +384,7 @@ app.registerExtension({
       }
     }
 
-    const widget = node.addDOMWidget("image_list_panel", "LENIENT_STITCH_IMAGE_LIST", panel.root, {
+    const widget = node.addDOMWidget("image_list_panel", "LENIENT_AUTO_STITCH_IMAGE_LIST", panel.root, {
       hideOnZoom: false,
       getMinHeight: () => PANEL_MIN_HEIGHT,
       getValue: () => "",

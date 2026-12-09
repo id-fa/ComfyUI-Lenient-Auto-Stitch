@@ -92,7 +92,7 @@ def _shrink_components(components, max_side: int, name: str):
     new_width, new_height = scaled_size(width, height, max_side)
     if (new_width, new_height) != (width, height):
         logging.warning(
-            "Lenient Stitch: %s was decoded at %dx%d and scaled to %dx%d afterwards; this ComfyUI's "
+            "Lenient Auto Stitch: %s was decoded at %dx%d and scaled to %dx%d afterwards; this ComfyUI's "
             "video decoder could not be wrapped, so the downscale saved no memory while decoding.",
             name, width, height, new_width, new_height,
         )

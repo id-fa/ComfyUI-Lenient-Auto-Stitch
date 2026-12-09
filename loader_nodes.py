@@ -52,9 +52,9 @@ class ImageListLoader(io.ComfyNode):
     @classmethod
     def define_schema(cls) -> io.Schema:
         return io.Schema(
-            node_id="LenientStitch_ImageListLoader",
+            node_id="LenientAutoStitch_ImageListLoader",
             display_name="Image List Loader (GUI)",
-            category="Lenient Stitch",
+            category="Lenient Auto Stitch",
             description="Collects several images in one node: upload or drop image files onto it, see them as thumbnails, "
                         "drag to reorder, remove them one by one. Outputs them in the shown order as an image list or as one batch.",
             search_aliases=["load images", "multiple images", "image batch", "image sequence"],
@@ -132,9 +132,9 @@ class LoadVideoTrim(io.ComfyNode):
     @classmethod
     def define_schema(cls) -> io.Schema:
         return io.Schema(
-            node_id="LenientStitch_LoadVideo",
+            node_id="LenientAutoStitch_LoadVideo",
             display_name="Load Video (trim & downscale)",
-            category="Lenient Stitch",
+            category="Lenient Auto Stitch",
             description="Loads a video, optionally only a time window of it and / or scaled down. Only the window is decoded and "
                         "frames are scaled as they are decoded, so a long or large file costs what the result costs. "
                         "The 'Trim / downscale…' button opens an editor with a preview and a timeline.",

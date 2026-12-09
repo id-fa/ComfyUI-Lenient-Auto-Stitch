@@ -14,7 +14,7 @@ MAD による σ の自動推定が働かないので、しきい値を直接指
 
 denoise_rgb(img_u8 (H,W,3), thr=8.0, levels=4) -> uint8
 
-ComfyUI-Lenient-Stitch 用に wavelet_denoise.py から移植（CLI を除く）。
+ComfyUI-Lenient-Auto-Stitch 用に wavelet_denoise.py から移植（CLI を除く）。
 """
 
 from __future__ import annotations

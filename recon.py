@@ -20,7 +20,7 @@ recon.py
 運動モデルはフレームごとの相似変換（平行移動 + ズーム、オプションで回転）。
 粗探索はスケール格子 × マスク付き NCC、精密化は Gauss-Newton 直接法（マスク・Huber 重み付き）。
 
-ComfyUI-Lenient-Stitch 用に panorama_recon.py から移植（CLI・ファイル入出力を除き、アルゴリズムは同一）。
+ComfyUI-Lenient-Auto-Stitch 用に panorama_recon.py から移植（CLI・ファイル入出力を除き、アルゴリズムは同一）。
 """
 
 from __future__ import annotations
