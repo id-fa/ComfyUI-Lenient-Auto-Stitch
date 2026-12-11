@@ -89,11 +89,11 @@ Loads a video and optionally cuts out a time window and scales it down.
 
 ## Usage
 
-**From screenshots**: `Image List Loader (GUI)` → `Lenient Auto Stitch` → `Preview Image`
+**From screenshots**: `Image List Loader (GUI)` → `Lenient Auto Stitch` → `Save Image`
 
 Register the screenshots in scroll order. Neighbouring images must overlap.
 
-**From a video**: `Load Video (trim & downscale)` → `Lenient Auto Stitch` → `Preview Image`
+**From a video**: `Load Video (trim & downscale)` → `Lenient Auto Stitch` → `Save Image`
 
 Trim the video to the part where the screen scrolls or pans. The core `Load Video` node works as well.
 
@@ -154,8 +154,8 @@ V3 ノード API に対応した新しめの ComfyUI が必要です（ComfyUI 0
 
 ### 使い方
 
-- スクリーンショットから: `Image List Loader (GUI)` → `Lenient Auto Stitch` → `画像プレビュー`。スクロール順に登録し、隣り合う画像どうしが重なるようにしてください。
-- 動画から: `Load Video (trim & downscale)` → `Lenient Auto Stitch` → `画像プレビュー`。スクロール / パンしている区間だけに切り出します。標準の `Load Video` ノードも使えます。
+- スクリーンショットから: `Image List Loader (GUI)` → `Lenient Auto Stitch` → `画像を保存`。スクロール順に登録し、隣り合う画像どうしが重なるようにしてください。
+- 動画から: `Load Video (trim & downscale)` → `Lenient Auto Stitch` → `画像を保存`。スクロール / パンしている区間だけに切り出します。標準の `Load Video` ノードも使えます。
 - 選択したフレームはすべてメモリに載ります。長い動画や高解像度の動画では、`frame_step` を上げるか、`max_frames` や `max_side` を指定してください。
 - 結果が歪む・ずれる場合は、より単純な `model`（単純なスクロールなら `translation`）を試してください。
 
