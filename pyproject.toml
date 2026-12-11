@@ -1,7 +1,7 @@
 [project]
 name = "lenient-auto-stitch"
-version = "0.1.0"
-description = "Reconstruct one background image from a scrolling / panning video or image sequence (global alignment + temporal median)."
+version = "0.1.1"
+description = "A tool for combining screenshots and videos of scrolling/panning screens into a panoramic image."
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
